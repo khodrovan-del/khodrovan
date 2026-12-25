@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خودروان | بازار هوشمند خودرو</title>
+<style>
+:root{--navy:#101c35;--gold:#d8ad55;--bg:#f4f6fa;--ink:#172238}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:var(--gold)}nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{padding:42px 5%;background:linear-gradient(130deg,#101c35,#263b60);color:white}
+.hero h1{font-size:clamp(25px,5vw,42px);margin:0 0 8px}.hero p{margin:0 0 22px;color:#e3e8f1}
+.search,.panel{background:white;border-radius:16px;padding:18px;box-shadow:0 5px 22px #12203a12}
+.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+input,select,button{font:inherit;border:1px solid #d7dce5;border-radius:9px;padding:11px;width:100%;background:white}
+button{background:var(--gold);border:0;color:#172238;font-weight:bold;cursor:pointer}
+main{padding:28px 5%;max-width:1150px;margin:auto}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.car{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #12203a10}
+.photo{height:130px;background:linear-gradient(135deg,#dce2eb,#aab6c8);display:grid;place-items:center;color:#40516d;font-size:42px}
+.car div:last-child{padding:14px}.price{color:#946b1d;font-weight:bold}
+.panel{margin:24px 0}.muted{color:#657086;font-size:13px}
+footer{background:var(--navy);color:#dce3ee;text-align:center;padding:22px;margin-top:35px}
+@media(max-width:600px){nav{width:100%}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<header><div class="logo">خودروان</div><nav><a href="#cars">آگهی‌ها</a><a href="#estimate">تخمین قیمت</a><a href="#submit">ثبت آگهی</a></nav></header>
+<section class="hero"><h1>بازار هوشمند خرید و فروش خودرو</h1><p>خودروی موردنظرتان را ساده‌تر پیدا کنید.</p>
+<div class="search">
+<select id="brand"><option value="">همه برندها</option><option>ایران‌خودرو</option><option>سایپا</option><option>ام‌وی‌ام</option></select>
+<input id="model" placeholder="مدل خودرو">
+<select id="city"><option value="">همه شهرها</option><option>کرمانشاه</option><option>تهران</option><option>همدان</option></select>
+<button onclick="filterCars()">جست‌وجوی خودرو</button>
+</div></section>
+<main>
+<section id="cars"><div class="section-title"><h2>آگهی‌های نمونه</h2><span class="muted">اطلاعات نمایشی برای پیش‌نمایش</span></div><div class="cards" id="carList">
+<article class="car" data-brand="ایران‌خودرو" data-model="سورن" data-city="کرمانشاه"><div class="photo">🚘</div><div><b>سورن دوگانه‌سوز</b><p>۱۴۰۱ · ۵۰٬۰۰۰ کیلومتر · کرمانشاه</p><div class="price">قیمت توافقی</div></div></article>
+<article class="car" data-brand="سایپا" data-model="شاهین" data-city="تهران"><div class="photo">🚗</div><div><b>شاهین</b><p>۱۴۰۲ · ۲۸٬۰۰۰ کیلومتر · تهران</p><div class="price">قیمت توافقی</div></div></article>
+<article class="car" data-brand="ام‌وی‌ام" data-model="315" data-city="همدان"><div class="photo">🚙</div><div><b>ام‌وی‌ام ۳۱۵</b><p>۱۳۹۷ · ۸۰٬۰۰۰ کیلومتر · همدان</p><div class="price">قیمت توافقی</div></div></article>
+</div></section>
+<section class="panel" id="estimate"><h2>تخمین اولیه قیمت</h2><p class="muted">این ابزار صرفاً نمایشی است و به داده واقعی بازار یا هوش مصنوعی متصل نیست.</p><div class="search"><input id="year" type="number" placeholder="سال ساخت"><input id="km" type="number" placeholder="کارکرد (کیلومتر)"><input id="base" type="number" placeholder="قیمت پایه به تومان"><button onclick="estimate()">محاسبه آزمایشی</button></div><p id="estimateResult"></p></section>
+<section class="panel" id="submit"><h2>ثبت آگهی آزمایشی</h2><p class="muted">آگهی فقط در همین مرورگر ذخیره می‌شود و برای دیگران قابل مشاهده نیست.</p><div class="search"><input id="newTitle" placeholder="عنوان خودرو"><input id="newCity" placeholder="شهر"><input id="newPrice" placeholder="قیمت"><button onclick="saveAd()">ذخیره آزمایشی</button></div><p id="saveResult"></p></section>
+<p class="muted">نسخه اولیه رابط کاربری خودروان است؛ برای فعالیت واقعی به سرور، پایگاه داده، ورود کاربران، فضای تصاویر و پنل مدیریت نیاز دارد.</p>
+</main><footer>خودروان · بازار هوشمند خرید و فروش خودرو</footer>
+<script>
+function filterCars(){let b=document.getElementById('brand').value,m=document.getElementById('model').value.trim().toLowerCase(),c=document.getElementById('city').value;document.querySelectorAll('.car').forEach(x=>{x.style.display=((!b||x.dataset.brand===b)&&(!m||x.dataset.model.toLowerCase().includes(m))&&(!c||x.dataset.city===c))?'':'none'})}
+function estimate(){let y=+document.getElementById('year').value,k=+document.getElementById('km').value,p=+document.getElementById('base').value;if(!y||!k||!p){document.getElementById('estimateResult').textContent='لطفاً هر سه مقدار را وارد کنید.';return}let factor=Math.max(.55,1-Math.max(0,1405-y)*.035-Math.max(0,k-30000)/1000000);document.getElementById('estimateResult').textContent='تخمین نمایشی: '+Math.round(p*factor).toLocaleString('fa-IR')+' تومان — این عدد قیمت کارشناسی یا قیمت واقعی بازار نیست.'}
+function saveAd(){let t=document.getElementById('newTitle').value,c=document.getElementById('newCity').value,p=document.getElementById('newPrice').value;if(!t||!c||!p){document.getElementById('saveResult').textContent='همه موارد را تکمیل کنید.';return}let a=JSON.parse(localStorage.getItem('khodrovan-demo-ads')||'[]');a.push({t,c,p});localStorage.setItem('khodrovan-demo-ads',JSON.stringify(a));document.getElementById('saveResult').textContent='آگهی آزمایشی در همین دستگاه ذخیره شد.'}
+</script></body></html>
